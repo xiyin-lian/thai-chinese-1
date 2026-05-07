@@ -1,0 +1,160 @@
+{\rtf1\ansi\ansicpg936\cocoartf2709
+\cocoatextscaling0\cocoaplatform0{\fonttbl\f0\fswiss\fcharset0 Helvetica;}
+{\colortbl;\red255\green255\blue255;}
+{\*\expandedcolortbl;;}
+\paperw11900\paperh16840\margl1440\margr1440\vieww11520\viewh8400\viewkind0
+\pard\tx566\tx1133\tx1700\tx2267\tx2834\tx3401\tx3968\tx4535\tx5102\tx5669\tx6236\tx6803\pardirnatural\partightenfactor0
+
+\f0\fs24 \cf0 <!DOCTYPE html>\
+<html lang="zh-CN">\
+<head>\
+    <meta charset="UTF-8">\
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">\
+    <title>\uc0\u27721 \u35821 \u21475 \u35821 \u36895 \u25104  - \u31532 \u19968 \u35838 \u25968 \u23383 \u21270 \u23398 \u20064 \u21333 </title>\
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">\
+    <style>\
+        :root \{ --primary: #1e3a8a; --accent: #f59e0b; --bg: #f8fafc; \}\
+        body \{ font-family: -apple-system, system-ui, sans-serif; background: var(--bg); margin: 0; padding: 15px; color: #334155; \}\
+        h1 \{ text-align: center; color: var(--primary); font-size: 24px; margin-bottom: 5px; \}\
+        .subtitle \{ text-align: center; color: var(--accent); font-weight: bold; margin-bottom: 25px; \}\
+        \
+        /* Tab Navigation */\
+        .tabs \{ display: flex; gap: 10px; margin-bottom: 20px; position: sticky; top: 0; background: var(--bg); padding: 10px 0; z-index: 100; \}\
+        .tab-btn \{ flex: 1; padding: 10px; border: none; border-radius: 8px; background: #e2e8f0; cursor: pointer; font-weight: bold; \}\
+        .tab-btn.active \{ background: var(--primary); color: white; \}\
+        .content-section \{ display: none; \}\
+        .content-section.active \{ display: block; \}\
+\
+        /* Vocabulary Cards */\
+        .grid \{ display: grid; grid-template-columns: 1fr 1fr; gap: 12px; \}\
+        .card \{ background: white; border-radius: 12px; padding: 15px; text-align: center; box-shadow: 0 2px 4px rgba(0,0,0,0.05); transition: 0.3s; border: 1px solid #edf2f7; \}\
+        .card:active \{ transform: scale(0.95); background: #fffbeb; \}\
+        .word \{ font-size: 24px; color: var(--primary); font-weight: bold; \}\
+        .pinyin \{ font-size: 14px; color: #64748b; margin: 5px 0; \}\
+        .thai \{ font-size: 16px; color: var(--accent); \}\
+\
+        /* Chat Bubbles */\
+        .chat-container \{ display: flex; flex-direction: column; gap: 15px; background: #ebf0f5; padding: 15px; border-radius: 15px; \}\
+        .bubble \{ max-width: 80%; padding: 12px; border-radius: 15px; position: relative; cursor: pointer; font-size: 18px; \}\
+        .bubble.left \{ align-self: flex-start; background: white; border-bottom-left-radius: 2px; \}\
+        .bubble.right \{ align-self: flex-end; background: #95ec69; border-bottom-right-radius: 2px; \}\
+        .bubble-th \{ font-size: 14px; color: #666; margin-top: 5px; display: none; \}\
+\
+        /* Quiz */\
+        .quiz-card \{ background: white; padding: 20px; border-radius: 15px; margin-bottom: 15px; box-shadow: 0 4px 6px rgba(0,0,0,0.05); \}\
+        .options \{ display: flex; flex-direction: column; gap: 10px; margin-top: 15px; \}\
+        .opt-btn \{ padding: 12px; border: 2px solid #e2e8f0; border-radius: 8px; text-align: left; background: none; cursor: pointer; font-size: 16px; \}\
+        .opt-btn.correct \{ background: #dcfce7; border-color: #22c55e; \}\
+        .opt-btn.wrong \{ background: #fee2e2; border-color: #ef4444; \}\
+        .explanation \{ margin-top: 10px; padding: 10px; background: #fffbeb; border-radius: 5px; display: none; font-size: 14px; \}\
+    </style>\
+</head>\
+<body>\
+\
+    <h1>\uc0\u31532 \u19968 \u35838 \u65306 \u20320 \u22909 </h1>\
+    <div class="subtitle">Lesson 1: Hello</div>\
+\
+    <div class="tabs">\
+        <button class="tab-btn active" onclick="showTab('vocab')">\uc0\u29983 \u35789 </button>\
+        <button class="tab-btn" onclick="showTab('dialogue')">\uc0\u23545 \u35805 </button>\
+        <button class="tab-btn" onclick="showTab('quiz')">\uc0\u27979 \u35797 </button>\
+    </div>\
+\
+    <section id="vocab" class="content-section active">\
+        <div class="grid" id="vocab-list"></div>\
+    </section>\
+\
+    <section id="dialogue" class="content-section">\
+        <div class="chat-container" id="chat-list"></div>\
+    </section>\
+\
+    <section id="quiz" class="content-section">\
+        <div id="quiz-list"></div>\
+    </section>\
+\
+    <script>\
+        // --- \uc0\u25968 \u25454 \u37197 \u32622  ---\
+        const vocabData = [\
+            \{cn: "\uc0\u20320 \u22909 ", py: "n\u464  h\u462 o", th: "\u3626 \u3623 \u3633 \u3626 \u3604 \u3637 "\},\
+            \{cn: "\uc0\u32769 \u24072 ", py: "l\u462 osh\u299 ", th: "\u3588 \u3640 \u3603 \u3588 \u3619 \u3641 "\},\
+            \{cn: "\uc0\u35874 \u35874 ", py: "xi\'e8xie", th: "\u3586 \u3629 \u3610 \u3588 \u3640 \u3603 "\},\
+            \{cn: "\uc0\u19981 \u23458 \u27668 ", py: "b\'fa k\'e8qi", th: "\u3652 \u3617 \u3656 \u3648 \u3611 \u3655 \u3609 \u3652 \u3619 /\u3618 \u3636 \u3609 \u3604 \u3637 "\},\
+            \{cn: "\uc0\u23545 \u19981 \u36215 ", py: "du\'ecbuq\u464 ", th: "\u3586 \u3629 \u3650 \u3607 \u3625 "\},\
+            \{cn: "\uc0\u27809 \u20851 \u31995 ", py: "m\'e9i gu\u257 nxi", th: "\u3652 \u3617 \u3656 \u3648 \u3611 \u3655 \u3609 \u3652 \u3619 "\},\
+            \{cn: "\uc0\u20877 \u35265 ", py: "z\'e0iji\'e0n", th: "\u3621 \u3634 \u3585 \u3656 \u3629 \u3609 "\},\
+            \{cn: "\uc0\u35831 \u36827 ", py: "q\u464 ng j\'ecn", th: "\u3648 \u3594 \u3636 \u3597 \u3648 \u3586 \u3657 \u3634 "\}\
+        ];\
+\
+        const chatData = [\
+            \{role: "left", cn: "\uc0\u32769 \u24072 \u22909 \u65281 ", py: "L\u462 osh\u299  h\u462 o!", th: "\u3626 \u3623 \u3633 \u3626 \u3604 \u3637 \u3588 \u3619 \u3633 \u3610 \u3588 \u3640 \u3603 \u3588 \u3619 \u3641 "\},\
+            \{role: "right", cn: "\uc0\u20320 \u20204 \u22909 \u65281 ", py: "N\u464 men h\u462 o!", th: "\u3626 \u3623 \u3633 \u3626 \u3604 \u3637 \u3592 \u3658 \u3632 \u3607 \u3640 \u3585 \u3588 \u3609 "\},\
+            \{role: "left", cn: "\uc0\u35874 \u35874 \u24744 \u65281 ", py: "Xi\'e8xie n\'edn!", th: "\u3586 \u3629 \u3610 \u3588 \u3640 \u3603 \u3607 \u3656 \u3634 \u3609 \u3588 \u3619 \u3633 \u3610 "\},\
+            \{role: "right", cn: "\uc0\u19981 \u23458 \u27668 \u12290 ", py: "B\'fa k\'e8qi.", th: "\u3652 \u3617 \u3656 \u3605 \u3657 \u3629 \u3591 \u3648 \u3585 \u3619 \u3591 \u3651 \u3592 "\}\
+        ];\
+\
+        const quizData = [\
+            \{q: "\'93\uc0\u3586 \u3629 \u3650 \u3607 \u3625 \'94 \u30340 \u20013 \u25991 \u26159 \u65311 ", options: ["\u23545 \u19981 \u36215 ", "\u27809 \u20851 \u31995 "], ans: 0, note: "\u23545 \u19981 \u36215  (Du\'ecbuq\u464 ) \u3651 \u3594 \u3657 \u3626 \u3635 \u3627 \u3619 \u3633 \u3610 \u3586 \u3629 \u3650 \u3607 \u3625 "\},\
+            \{q: "\uc0\u35265 \u21040 \u32769 \u24072 \u24212 \u35813 \u35828 \u65311 ", options: ["\u20320 \u22909 ", "\u32769 \u24072 \u22909 "], ans: 1, note: "\u32769 \u24072 \u22909  (L\u462 osh\u299  h\u462 o) \u3648 \u3611 \u3655 \u3609 \u3585 \u3634 \u3619 \u3607 \u3633 \u3585 \u3607 \u3634 \u3618 \u3588 \u3640 \u3603 \u3588 \u3619 \u3641 "\},\
+            \{q: "\uc0\u21035 \u20154 \u35828 \u35874 \u35874 \u65292 \u20320 \u24212 \u35813 \u22238 \u31572 \u65311 ", options: ["\u20877 \u35265 ", "\u19981 \u23458 \u27668 "], ans: 1, note: "\u19981 \u23458 \u27668  (B\'fa k\'e8qi) \u3618 \u3636 \u3609 \u3604 \u3637 /\u3652 \u3617 \u3656 \u3605 \u3657 \u3629 \u3591 \u3648 \u3585 \u3619 \u3591 \u3651 \u3592 "\}\
+        ];\
+\
+        // --- \uc0\u26680 \u24515 \u36923 \u36753  ---\
+        function playSound(text) \{\
+            const url = `https://api.pwn.sh/tts?text=$\{encodeURIComponent(text)\}&lang=zh-CN`;\
+            new Audio(url).play();\
+        \}\
+\
+        function showTab(id) \{\
+            document.querySelectorAll('.content-section').forEach(s => s.classList.remove('active'));\
+            document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));\
+            document.getElementById(id).classList.add('active');\
+            event.currentTarget.classList.add('active');\
+        \}\
+\
+        // \uc0\u28210 \u26579 \u29983 \u35789 \
+        const vList = document.getElementById('vocab-list');\
+        vocabData.forEach(i => \{\
+            vList.innerHTML += `\
+                <div class="card" onclick="playSound('$\{i.cn\}')">\
+                    <div class="word">$\{i.cn\}</div>\
+                    <div class="pinyin">$\{i.py\}</div>\
+                    <div class="thai">$\{i.th\}</div>\
+                </div>`;\
+        \});\
+\
+        // \uc0\u28210 \u26579 \u23545 \u35805 \
+        const cList = document.getElementById('chat-list');\
+        chatData.forEach(i => \{\
+            cList.innerHTML += `\
+                <div class="bubble $\{i.role\}" onclick="playSound('$\{i.cn\}'); this.querySelector('.bubble-th').style.display='block'">\
+                    <div><strong>$\{i.cn\}</strong></div>\
+                    <div style="font-size:12px; color:#666">$\{i.py\}</div>\
+                    <div class="bubble-th">$\{i.th\}</div>\
+                </div>`;\
+        \});\
+\
+        // \uc0\u28210 \u26579 \u27979 \u35797 \
+        const qList = document.getElementById('quiz-list');\
+        quizData.forEach((i, idx) => \{\
+            qList.innerHTML += `\
+                <div class="quiz-card">\
+                    <div style="font-weight:bold">$\{idx+1\}. $\{i.q\}</div>\
+                    <div class="options">\
+                        $\{i.options.map((opt, oIdx) => `<button class="opt-btn" onclick="checkAns(this, $\{oIdx\}, $\{i.ans\})">$\{opt\}</button>`).join('')\}\
+                    </div>\
+                    <div class="explanation">$\{i.note\}</div>\
+                </div>`;\
+        \});\
+\
+        function checkAns(btn, selected, correct) \{\
+            const exp = btn.parentElement.nextElementSibling;\
+            exp.style.display = 'block';\
+            if(selected === correct) \{\
+                btn.classList.add('correct');\
+            \} else \{\
+                btn.classList.add('wrong');\
+            \}\
+        \}\
+    </script>\
+</body>\
+</html>}
